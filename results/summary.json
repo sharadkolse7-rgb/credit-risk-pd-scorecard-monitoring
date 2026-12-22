@@ -1,0 +1,112 @@
+{
+  "data": "Synthetic only; no real customer/bureau/AECB/SIMAH data",
+  "rows": 60000,
+  "approval_rate_legacy": 0.3706,
+  "splits": {
+    "train": 35944,
+    "test": 12150,
+    "oot": 11906
+  },
+  "booked_bad_rate": {
+    "train": 0.0715,
+    "test": 0.0695,
+    "oot": 0.0764
+  },
+  "metrics": {
+    "champion": {
+      "train": {
+        "auc": 0.6999,
+        "gini": 0.3997,
+        "ks": 0.2903,
+        "n": 13328,
+        "bad_rate": 0.0715,
+        "mean_pd": 0.0714
+      },
+      "test": {
+        "auc": 0.6743,
+        "gini": 0.3487,
+        "ks": 0.2709,
+        "n": 4547,
+        "bad_rate": 0.0695,
+        "mean_pd": 0.0731
+      },
+      "oot": {
+        "auc": 0.7027,
+        "gini": 0.4055,
+        "ks": 0.3236,
+        "n": 4359,
+        "bad_rate": 0.0764,
+        "mean_pd": 0.0717
+      }
+    },
+    "challenger_hist_gradient_boosting": {
+      "train": {
+        "auc": 0.8203,
+        "gini": 0.6405,
+        "ks": 0.4934,
+        "n": 13328,
+        "bad_rate": 0.0715,
+        "mean_pd": 0.0714
+      },
+      "test": {
+        "auc": 0.6812,
+        "gini": 0.3624,
+        "ks": 0.2622,
+        "n": 4547,
+        "bad_rate": 0.0695,
+        "mean_pd": 0.0719
+      },
+      "oot": {
+        "auc": 0.6942,
+        "gini": 0.3883,
+        "ks": 0.2895,
+        "n": 4359,
+        "bad_rate": 0.0764,
+        "mean_pd": 0.0713
+      }
+    },
+    "champion_reject_inference": {
+      "train": {
+        "auc": 0.6841,
+        "gini": 0.3681,
+        "ks": 0.2711,
+        "n": 13328,
+        "bad_rate": 0.0715,
+        "mean_pd": 0.0713
+      },
+      "test": {
+        "auc": 0.6662,
+        "gini": 0.3324,
+        "ks": 0.2463,
+        "n": 4547,
+        "bad_rate": 0.0695,
+        "mean_pd": 0.0724
+      },
+      "oot": {
+        "auc": 0.6929,
+        "gini": 0.3857,
+        "ks": 0.3086,
+        "n": 4359,
+        "bad_rate": 0.0764,
+        "mean_pd": 0.0716
+      }
+    }
+  },
+  "score_psi_train_vs_oot": 0.0015,
+  "iv": {
+    "utilisation": 0.1042,
+    "enquiries_6m": 0.0978,
+    "segment": 0.0915,
+    "employment_tenure_months": 0.0781,
+    "bureau_tenure_months": 0.0701,
+    "debt_burden_ratio": 0.0444,
+    "monthly_income": 0.0354,
+    "dpd_30_12m": 0.0234,
+    "income_stability": 0.019,
+    "loan_tenure_months": 0.0045,
+    "loan_amount": 0.0039,
+    "dpd_90_24m": 0.0
+  },
+  "reject_inference": "Parceling/augmentation with fractional weights; compare champion vs champion_reject_inference. OOT booked metrics remain selection-biased.",
+  "challenger_note": "sklearn HistGradientBoostingClassifier, not XGBoost. SHAP not used; permutation importance plus WOE reason codes are provided."
+}

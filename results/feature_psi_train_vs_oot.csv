@@ -1,0 +1,12 @@
+feature,psi
+debt_burden_ratio,0.0037
+utilisation,0.0024
+bureau_tenure_months,0.0024
+employment_tenure_months,0.002
+loan_amount,0.0018
+income_stability,0.0018
+loan_tenure_months,0.0017
+monthly_income,0.0013
+enquiries_6m,0.0003
+dpd_90_24m,0.0
+dpd_30_12m,0.0
