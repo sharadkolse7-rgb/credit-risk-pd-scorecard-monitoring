@@ -2,6 +2,8 @@
 
 End-to-end probability-of-default (PD) scorecard portfolio project by **Sharad Kolse**: synthetic application data, SQL feature mart examples, WOE/logistic scorecard, gradient-boosting challenger, reject inference, cutoff policy, fairness checks, monitoring artifacts, FastAPI scoring service and Streamlit dashboard.
 
+**Live demo:** https://credit-risk-pd-monitoring-sharad.streamlit.app/
+
 > **Data honesty:** every record is synthetic and generated in this repo. No real customer data, bureau data, AECB data, SIMAH data or employer data is used. This is a portfolio demonstration, not a lending decision system.
 
 ## Business problem
