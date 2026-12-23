@@ -182,5 +182,6 @@ scripts/run_pipeline.py        end-to-end run
 tests/                         pytest tests
 results/                       small generated CSV/JSON/markdown artifacts
 docs/model_card.md             model card
+docs/data_dictionary.md        every generated column, its role, leakage rules and assumptions
 Dockerfile                     API container
 ```
