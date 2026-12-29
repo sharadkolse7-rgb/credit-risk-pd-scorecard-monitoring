@@ -6,7 +6,7 @@ import joblib, numpy as np, pandas as pd
 from sklearn.inspection import permutation_importance
 from .data_generation import generate_applications, split_by_time
 from .features import FEATURES
-from .metrics import calibration_table, cutoff_table, decile_table, discrimination, psi
+from .metrics import calibration_table, decile_table, discrimination, psi
 from .model import ScorecardModel, make_challenger
 from .monitoring import feature_psi, roll_rate_table, vintage_table
 
