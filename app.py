@@ -281,14 +281,20 @@ with tabs[2]:
     chart(fig, height=420)
 
     section("Calibration — predicted vs observed",
-            "Mean PD should track observed bad rate by band. Large gaps mean "
-            "the score ranks well but prices risk wrong.")
+            "Mean PD should track observed bad rate by band. Whiskers are "
+            "the 95% Wilson interval: a band whose whiskers miss the "
+            "diagonal is miscalibrated beyond binomial noise.")
     if not calibration.empty:
         fig = go.Figure()
+        error_y = None
+        if {"bad_rate_ci_low", "bad_rate_ci_high"}.issubset(calibration.columns):
+            error_y = dict(type="data", symmetric=False,
+                           array=(calibration["bad_rate_ci_high"] - calibration["bad_rate"]) * 100,
+                           arrayminus=(calibration["bad_rate"] - calibration["bad_rate_ci_low"]) * 100)
         fig.add_scatter(x=calibration["mean_pd"] * 100,
                         y=calibration["bad_rate"] * 100, mode="lines+markers",
                         name="Observed", line=dict(color=CYAN, width=3),
-                        marker=dict(size=9))
+                        marker=dict(size=9), error_y=error_y)
         top = max(calibration["mean_pd"].max(), calibration["bad_rate"].max()) * 100
         fig.add_scatter(x=[0, top], y=[0, top], mode="lines", name="Perfect",
                         line=dict(color=MUTED, dash="dash"))

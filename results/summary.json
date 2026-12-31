@@ -93,6 +93,19 @@
     }
   },
   "score_psi_train_vs_oot": 0.0015,
+  "calibration_oot": {
+    "n": 4359,
+    "bands": 10,
+    "mean_pd": 0.0717,
+    "bad_rate": 0.0764,
+    "expected_bads": 312.5,
+    "observed_bads": 333,
+    "oe_ratio": 1.0655,
+    "ece": 0.01,
+    "mce": 0.0347,
+    "brier": 0.0679,
+    "bands_mean_pd_outside_ci": 1
+  },
   "iv": {
     "utilisation": 0.1042,
     "enquiries_6m": 0.0978,

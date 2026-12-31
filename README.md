@@ -1,5 +1,7 @@
 # Credit Risk PD Scorecard + Monitoring
 
+[![CI](https://github.com/sharadkolse7-rgb/credit-risk-pd-scorecard-monitoring/actions/workflows/ci.yml/badge.svg)](https://github.com/sharadkolse7-rgb/credit-risk-pd-scorecard-monitoring/actions/workflows/ci.yml)
+
 End-to-end probability-of-default (PD) scorecard portfolio project by **Sharad Kolse**: synthetic application data, SQL feature mart examples, WOE/logistic scorecard, gradient-boosting challenger, reject inference, cutoff policy, fairness checks, monitoring artifacts, FastAPI scoring service and Streamlit dashboard.
 
 **Live demo:** https://credit-risk-pd-monitoring-sharad.streamlit.app/
@@ -86,6 +88,19 @@ Cutoff policy on OOT applicants:
 | 10% | 49.7% | 5.50% |
 | 15% | 67.3% | 6.36% |
 | 20% | 78.1% | 7.18% |
+
+## Calibration (out-of-time)
+
+![Calibration chart: mean predicted PD versus observed bad rate by band, with 95% Wilson intervals](docs/assets/calibration_oot.svg)
+
+Generated chart from `results/calibration_oot.csv` (not a dashboard
+screenshot; the live dashboard plots the same data). Booked OOT:
+333 observed bads against 312.5 expected (O/E 1.07), ECE 1.00
+percentage point. Nine of ten bands are consistent with binomial
+noise, but the band just below the 8% approve cutoff (mean PD 7.53%)
+observed an 11.01% bad rate, O/E 1.46, the only band outside its 95%
+Wilson interval. Method comparison and production next steps:
+[docs/calibration.md](docs/calibration.md).
 
 Generated artifacts are in `results/`: model metrics, calibration, decile bad capture, cutoff policy, feature PSI, vintage, roll-rate, fairness by segment, permutation importance, summary JSON and monitoring report.
 
@@ -183,5 +198,8 @@ tests/                         pytest tests
 results/                       small generated CSV/JSON/markdown artifacts
 docs/model_card.md             model card
 docs/data_dictionary.md        every generated column, its role, leakage rules and assumptions
+docs/calibration.md            calibration method, OOT findings and next steps
+docs/assets/calibration_oot.svg calibration chart generated from results/calibration_oot.csv
+scripts/make_calibration_chart.py regenerates the calibration chart (stdlib only)
 Dockerfile                     API container
 ```

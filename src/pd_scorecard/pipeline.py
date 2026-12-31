@@ -6,7 +6,7 @@ import joblib, numpy as np, pandas as pd
 from sklearn.inspection import permutation_importance
 from .data_generation import generate_applications, split_by_time
 from .features import FEATURES
-from .metrics import calibration_table, decile_table, discrimination, psi
+from .metrics import calibration_summary, calibration_table, decile_table, discrimination, psi
 from .model import ScorecardModel, make_challenger
 from .monitoring import feature_psi, roll_rate_table, vintage_table
 
@@ -53,6 +53,7 @@ def run_pipeline(n=60000, seed=42, root: Path = ROOT):
       "booked_bad_rate":{k:round(float(v.default_12m.mean()),4) for k,v in [("train",tr),("test",te),("oot",oo)]},
       "metrics":results,
       "score_psi_train_vs_oot":round(psi(champion.predict_pd(tr[FEATURES]),champion.predict_pd(oo[FEATURES])),4),
+      "calibration_oot":calibration_summary(oo.default_12m.astype(int),preds[("champion","oot")]),
       "iv":{k:round(v,4) for k,v in sorted(champion.woe.iv.items(),key=lambda kv:-kv[1])},
       "reject_inference":"Parceling/augmentation with fractional weights; compare champion vs champion_reject_inference. OOT booked metrics remain selection-biased.",
       "challenger_note":"sklearn HistGradientBoostingClassifier, not XGBoost. SHAP not used; permutation importance plus WOE reason codes are provided."
@@ -68,7 +69,7 @@ def run_pipeline(n=60000, seed=42, root: Path = ROOT):
     fairness.to_csv(out/"fairness_by_segment_oot.csv",index=False)
     importance.to_csv(out/"permutation_importance_challenger.csv",index=False)
     pd.DataFrame([{"model":m,"split":s,**v} for m,dd in results.items() for s,v in dd.items()]).to_csv(out/"model_metrics.csv",index=False)
-    md=["# Monitoring report (synthetic data)","","## Champion vs challenger (OOT)","",f"- Champion: AUC {results['champion']['oot']['auc']}, Gini {results['champion']['oot']['gini']}, KS {results['champion']['oot']['ks']}",f"- Challenger (HistGradientBoosting): AUC {results['challenger_hist_gradient_boosting']['oot']['auc']}, Gini {results['challenger_hist_gradient_boosting']['oot']['gini']}, KS {results['challenger_hist_gradient_boosting']['oot']['ks']}",f"- Score PSI train vs OOT: {summary['score_psi_train_vs_oot']} ( <0.10 stable, 0.10-0.25 investigate, >0.25 material shift )","","See CSV files in this folder for calibration, deciles, cutoff policy, feature PSI, vintage, roll-rate and fairness tables.",""]
+    md=["# Monitoring report (synthetic data)","","## Champion vs challenger (OOT)","",f"- Champion: AUC {results['champion']['oot']['auc']}, Gini {results['champion']['oot']['gini']}, KS {results['champion']['oot']['ks']}",f"- Challenger (HistGradientBoosting): AUC {results['challenger_hist_gradient_boosting']['oot']['auc']}, Gini {results['challenger_hist_gradient_boosting']['oot']['gini']}, KS {results['challenger_hist_gradient_boosting']['oot']['ks']}",f"- Score PSI train vs OOT: {summary['score_psi_train_vs_oot']} ( <0.10 stable, 0.10-0.25 investigate, >0.25 material shift )",f"- Calibration OOT: observed/expected bads {summary['calibration_oot']['oe_ratio']}, ECE {summary['calibration_oot']['ece']}, worst band gap {summary['calibration_oot']['mce']}, {summary['calibration_oot']['bands_mean_pd_outside_ci']} of {summary['calibration_oot']['bands']} bands with mean PD outside the 95% Wilson interval (see docs/calibration.md)","","See CSV files in this folder for calibration, deciles, cutoff policy, feature PSI, vintage, roll-rate and fairness tables.",""]
     (out/"monitoring_report.md").write_text("\n".join(md),encoding="utf-8")
     art=root/"artifacts"; art.mkdir(exist_ok=True)
     joblib.dump({"champion":champion,"challenger":challenger,"summary":summary},art/"model_bundle.joblib")
